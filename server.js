@@ -186,11 +186,23 @@ async function route(req, res) {
     const event = { id: id('evt_'), title: String(body.title).trim(), societyId: body.societyId, date: new Date(body.date).toISOString(), venue: String(body.venue).trim(), price: Math.max(0, Number(body.price) || 0), capacity: Math.max(1, Number(body.capacity) || 100), booked: 0, theme: body.theme || 'sunset', emoji: body.emoji || '✦', description: String(body.description || '').trim(), cover: body.cover || null };
     db.events.push(event); save(); return json(res, 201, { event: eventWithSociety(event) });
   }
+  if (method === 'DELETE' && pathname === '/api/admin/events') {
+    const auth = need(req, res, 'admin'); if (!auth) return;
+    const body = await readBody(req); const event = db.events.find(e => e.id === body.id);
+    if (!event) return json(res, 404, { error: 'Event not found.' });
+    db.events = db.events.filter(e => e.id !== body.id); save(); return json(res, 200, { success: true });
+  }
   if (method === 'POST' && pathname === '/api/admin/societies') {
     const auth = need(req, res, 'admin'); if (!auth) return;
     const body = await readBody(req); if (!String(body.name || '').trim()) return json(res, 422, { error: 'Society name is required.' });
     const society = { id: id('soc_'), name: String(body.name).trim(), tag: String(body.tag || 'Campus'), color: /^#[0-9a-f]{6}$/i.test(body.color || '') ? body.color : '#7157ee', description: String(body.description || '').trim() };
     db.societies.push(society); save(); return json(res, 201, { society });
+  }
+  if (method === 'DELETE' && pathname === '/api/admin/societies') {
+    const auth = need(req, res, 'admin'); if (!auth) return;
+    const body = await readBody(req); const society = db.societies.find(s => s.id === body.id);
+    if (!society) return json(res, 404, { error: 'Society not found.' });
+    db.societies = db.societies.filter(s => s.id !== body.id); save(); return json(res, 200, { success: true });
   }
   return false;
 }
