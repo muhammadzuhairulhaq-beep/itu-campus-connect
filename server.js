@@ -13,8 +13,8 @@ const PORT = process.env.PORT || 4173;
 const SESSION_AGE = 1000 * 60 * 60 * 24;
 
 // Supabase configuration
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
+const supabaseUrl = process.env.https://kqhahjuqspamoghcezef.supabase.co;
+const supabaseAnonKey = process.env.sb_publishable_4YDvYyy6Ck80dZF_RHHgsw_T-Q9_78Z;
 
 if (!supabaseUrl || !supabaseAnonKey) {
   console.error('ERROR: SUPABASE_URL and SUPABASE_ANON_KEY environment variables must be set.');
