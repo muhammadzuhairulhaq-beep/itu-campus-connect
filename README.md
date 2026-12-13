@@ -2,7 +2,18 @@
 
 A local-first campus event booking, payment-review, and one-time pass system for the ITU Barki Road campus.
 
+## Start it
 
+```powershell
+node server.js
+```
+
+Open [http://localhost:4173](http://localhost:4173).
+
+## Demo campus-admin account
+
+- Email: `admin@itu.edu.pk`
+- Password: `Campus@2026!`
 
 Student accounts must use an `@itu.edu.pk` address. Data is stored locally at `data/campus-connect.json` after the first start.
 
