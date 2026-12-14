@@ -1,25 +1,45 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#fbf7ff" />
-  <title>ITU Campus Connect</title>
-  <link rel="stylesheet" href="/style.css" />
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ITU Campus Connect</title>
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="aurora aurora-one"></div><div class="aurora aurora-two"></div><div class="grid-noise"></div>
-  <div id="confetti" aria-hidden="true"></div><div id="toast-region" aria-live="polite"></div>
-  <header class="site-header shell">
-    <a href="/" class="brand" aria-label="ITU Campus Connect" style="text-decoration:none">
-      <span class="brand-logo"></span><span>ITU <b>Campus</b><em>Connect</em></span>
-    </a>
-    <nav class="main-nav" aria-label="Main navigation"><button data-nav="home">Discover</button><button data-nav="events">Events</button><button data-nav="societies">Societies</button></nav>
-    <div class="nav-actions" id="nav-actions"></div>
-  </header>
-  <main id="app" class="shell" tabindex="-1"></main>
-  <footer class="site-footer shell"><div><b>ITU Campus Connect</b><span>Built for the Barki Road campus community.</span></div><span>Local-first • Secure passes • Made for ITU</span></footer>
-  <div class="modal-layer" id="modal-layer" aria-live="polite"></div>
-  <script src="/app.js"></script>
-</body>
-</html>
+<div class="ambient a1"></div><div class="ambient a2"></div>
+<header class="topbar">
+ <a class="brand" href="#"><span class="brand-mark">✦</span><span>ITU <b>Campus Connect</b><small>INFORMATION TECHNOLOGY UNIVERSITY</small></span></a>
+ <nav><a href="#events">Events</a><a href="#societies">Societies</a><a href="#about">About</a></nav>
+ <div class="nav-actions"><button class="btn btn-quiet" id="loginBtn">Sign in</button><button class="btn btn-primary" id="joinBtn">Join campus <span>↗</span></button><button class="avatar hidden" id="profileBtn">U</button></div>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-copy">
+  <div class="eyebrow"><i></i> YOUR CAMPUS. YOUR COMMUNITY.</div>
+  <h1>Make campus<br>life <em>unforgettable.</em></h1>
+  <p>One place for the events, people and moments that make your ITU journey yours.</p>
+  <div class="hero-cta"><button class="btn btn-primary btn-large" id="exploreBtn">Explore events <span>↗</span></button><button class="btn btn-glass btn-large" id="heroJoin">Get your campus pass</button></div>
+  <div class="hero-proof"><div class="proof-avatars"><b>✦</b><b>IT</b><b>+</b></div><span><strong>Campus life, connected.</strong><br>Discover what's happening at ITU.</span></div>
+ </div>
+ <div class="campus-stage">
+  <div class="stage-glow"></div><div class="campus-chip chip-top">✧ ITU BARKI CAMPUS</div>
+  <div id="campus3d" aria-label="Interactive 3D model of the ITU campus building"></div>
+  <div class="campus-chip chip-bottom"><span class="live-dot"></span> EXPLORE THE CAMPUS <span>↗</span></div>
+  <div class="float-note note-one"><span>✳</span><div><b>Find your people</b><small>Societies & communities</small></div></div>
+  <div class="float-note note-two"><span>♫</span><div><b>Be part of it</b><small>Events worth remembering</small></div></div>
+ </div>
+ <div class="hero-decoration deco-star">✳</div><div class="hero-decoration deco-ring"></div>
+</section>
+<section class="ticker"><span>MAKE MEMORIES</span> ✳ <span>FIND YOUR COMMUNITY</span> ✳ <span>SHOW UP</span> ✳ <span>BE PART OF IT</span> ✳ <span>MAKE MEMORIES</span></section>
+<section class="section" id="events">
+ <div class="section-head"><div><div class="eyebrow">WHAT'S HAPPENING</div><h2>Moments you'll <em>talk about.</em></h2><p>From big campus celebrations to the small gatherings that bring us together.</p></div><a class="text-link" href="#events">Discover all events ↗</a></div>
+ <div id="eventGrid" class="event-grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+</section>
+<section class="society-section" id="societies"><div class="section-head"><div><div class="eyebrow">FIND YOUR PEOPLE</div><h2>There's a place <em>for you.</em></h2><p>Meet the communities turning shared interests into real friendships.</p></div></div><div id="societyGrid" class="society-grid"></div></section>
+<section class="join-banner" id="about"><div class="banner-spark">✳</div><div><div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div><h2>Don't just attend.<br><em>Be part of the story.</em></h2><p>Book your place, get your pass and meet us there.</p></div><button class="btn btn-dark btn-large" id="bannerJoin">Join ITU Campus Connect ↗</button></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">✦</span><span>ITU <b>Campus Connect</b><small>MADE FOR CAMPUS LIFE</small></span></a><span>Independent student events platform · ITU Barki Road, Lahore</span><span>© 2027 ITU Campus Connect</span></footer>
+
+<div id="modalRoot"></div><div id="toastRoot" class="toast-root"></div>
+<script src="/vendor/html5-qrcode/html5-qrcode.min.js"></script>\n<script type="module" src="/app.js"></script>
+</body></html>
